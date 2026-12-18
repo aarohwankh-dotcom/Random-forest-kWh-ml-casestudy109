@@ -2,7 +2,7 @@
 
 > **Module VIII – Dimensionality Reduction & Ensembles | CO5**  
 > **Submitted By:** Aaroh Wankhade (`150096726175`) — B.Tech CSE, ITM Skills University, Kharghar  
-> **Live Streamlit App:** [https://random-forest-kwh-ml-casestudy109.streamlit.app/](https://random-forest-kwh-ml-casestudy109.streamlit.app/) *(deploy `app.py` via Streamlit Community Cloud)*
+> **Live Streamlit App:** [https://random-forest-kwh-ml-casestudy109-llbg52nqhokxtv76bwa2fm.streamlit.app/](https://random-forest-kwh-ml-casestudy109-llbg52nqhokxtv76bwa2fm.streamlit.app/)
 
 ---
 

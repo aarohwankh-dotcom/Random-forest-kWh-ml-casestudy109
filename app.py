@@ -288,13 +288,36 @@ st.markdown(
 
 @st.cache_resource
 def load_assets():
-    model = joblib.load("rf_heating_model.joblib")
     with open("model_metadata.json") as f:
         meta = json.load(f)
     tuning_df = pd.read_csv("tuning_results.csv", keep_default_na=False)
     tuning_df["max_depth"] = tuning_df["max_depth"].astype(str).str.replace(".0", "", regex=False)
     imp_df = pd.read_csv("feature_importance.csv")
     data_df = pd.read_csv("building_heating_data.csv")
+
+    try:
+        model = joblib.load("rf_heating_model.joblib")
+    except Exception:
+        # Cross-version fallback if Streamlit Cloud Python/sklearn differs from local pickle
+        from sklearn.compose import ColumnTransformer
+        from sklearn.ensemble import RandomForestRegressor
+        from sklearn.model_selection import train_test_split
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import OneHotEncoder
+
+        X = data_df.drop(columns=["heating_load_kwh"])
+        y = data_df["heating_load_kwh"]
+        X_train, _, y_train, _ = train_test_split(X, y, test_size=0.20, random_state=42)
+        prep = ColumnTransformer([
+            ("num", "passthrough", ["compactness", "wall_area", "roof_area", "glazing_area"]),
+            ("cat", OneHotEncoder(handle_unknown="ignore", sparse_output=False), ["orientation"]),
+        ])
+        model = Pipeline([
+            ("prep", prep),
+            ("rf", RandomForestRegressor(n_estimators=100, max_depth=12, random_state=42, n_jobs=-1)),
+        ])
+        model.fit(X_train, y_train)
+
     return model, meta, tuning_df, imp_df, data_df
 
 
