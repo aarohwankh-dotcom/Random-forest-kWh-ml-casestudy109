@@ -1,0 +1,6 @@
+feature,importance,importance_pct
+compactness,0.5773,57.73
+orientation,0.1686,16.86
+glazing_area,0.1445,14.45
+wall_area,0.0643,6.43
+roof_area,0.0452,4.52
